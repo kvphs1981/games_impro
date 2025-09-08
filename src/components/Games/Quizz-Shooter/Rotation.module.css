@@ -1,0 +1,443 @@
+@keyframes rotatePhone {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-15deg);
+  }
+  75% {
+    transform: rotate(15deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.rotationOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 32, 64, 0.95) 100%
+  );
+  backdrop-filter: blur(10px);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  color: #ffffff;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.rotationContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 450px;
+  width: 100%;
+  text-align: center;
+  gap: 20px;
+}
+
+.phoneIcon {
+  font-size: 80px;
+  animation: rotatePhone 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.5));
+}
+
+.contentSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.rotationTitle {
+  font-size: 32px;
+  font-weight: bold;
+  color: #00ffff;
+  text-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.rotationDescription {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #cccccc;
+  opacity: 0.9;
+  margin: 0;
+  max-width: 400px;
+}
+
+.buttonSection {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.rotationButton {
+  padding: 18px 36px;
+  font-size: 20px;
+  font-weight: bold;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 255, 255, 0.1) 0%,
+    rgba(0, 200, 200, 0.2) 100%
+  );
+  border: 2px solid rgba(0, 255, 255, 0.8);
+  border-radius: 15px;
+  color: #00ffff;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 32px rgba(0, 255, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  width: 100%;
+  max-width: 320px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rotationButton:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 255, 255, 0.2) 0%,
+    rgba(0, 200, 200, 0.3) 100%
+  );
+  border-color: rgba(0, 255, 255, 1);
+  transform: scale(1.05);
+  box-shadow: 0 12px 40px rgba(0, 255, 255, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.rotationButton:active {
+  transform: scale(0.98);
+  background: linear-gradient(
+    135deg,
+    rgba(0, 255, 255, 0.25) 0%,
+    rgba(0, 200, 200, 0.35) 100%
+  );
+}
+
+/* Tablet Styles */
+@media screen and (max-width: 768px) {
+  .rotationOverlay {
+    padding: 15px;
+  }
+
+  .rotationContainer {
+    max-width: 90vw;
+    gap: 18px;
+  }
+
+  .phoneIcon {
+    font-size: 70px;
+  }
+
+  .rotationTitle {
+    font-size: 28px;
+  }
+
+  .rotationDescription {
+    font-size: 16px;
+  }
+
+  .rotationButton {
+    padding: 16px 32px;
+    font-size: 18px;
+    max-width: 280px;
+  }
+}
+
+/* Mobile Portrait */
+@media screen and (max-width: 480px) {
+  .rotationOverlay {
+    padding: 12px;
+  }
+
+  .rotationContainer {
+    gap: 15px;
+  }
+
+  .phoneIcon {
+    font-size: 60px;
+  }
+
+  .rotationTitle {
+    font-size: 24px;
+  }
+
+  .rotationDescription {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .rotationButton {
+    padding: 14px 28px;
+    font-size: 16px;
+    max-width: 260px;
+    border-radius: 12px;
+  }
+}
+
+/* Mobile Landscape */
+@media screen and (max-width: 768px) and (orientation: landscape) {
+  .rotationOverlay {
+    padding: 10px;
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .rotationContainer {
+    flex-direction: row;
+    max-width: 95vw;
+    gap: 25px;
+    align-items: center;
+    text-align: left;
+  }
+
+  .contentSection {
+    flex: 1;
+    text-align: left;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .buttonSection {
+    flex: none;
+    width: auto;
+  }
+
+  .phoneIcon {
+    font-size: 50px;
+    margin-right: 15px;
+    align-self: center;
+  }
+
+  .rotationTitle {
+    font-size: 22px;
+  }
+
+  .rotationDescription {
+    font-size: 13px;
+    max-width: none;
+  }
+
+  .rotationButton {
+    padding: 12px 20px;
+    font-size: 14px;
+    max-width: 200px;
+    white-space: normal;
+    line-height: 1.3;
+    border-radius: 10px;
+  }
+}
+
+/* Small Mobile Landscape */
+@media screen and (max-width: 600px) and (max-height: 400px) {
+  .rotationOverlay {
+    padding: 8px;
+    gap: 15px;
+  }
+
+  .rotationContainer {
+    gap: 15px;
+  }
+
+  .phoneIcon {
+    font-size: 40px;
+    margin-right: 12px;
+  }
+
+  .rotationTitle {
+    font-size: 18px;
+  }
+
+  .rotationDescription {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .rotationButton {
+    padding: 10px 16px;
+    font-size: 12px;
+    max-width: 180px;
+    line-height: 1.2;
+    border-radius: 8px;
+  }
+}
+
+/* Very Small Mobile Landscape */
+@media screen and (max-width: 500px) and (max-height: 350px) {
+  .rotationOverlay {
+    padding: 6px;
+    gap: 12px;
+  }
+
+  .rotationContainer {
+    gap: 12px;
+  }
+
+  .contentSection {
+    gap: 8px;
+  }
+
+  .phoneIcon {
+    font-size: 35px;
+    margin-right: 10px;
+  }
+
+  .rotationTitle {
+    font-size: 16px;
+  }
+
+  .rotationDescription {
+    font-size: 10px;
+    line-height: 1.3;
+  }
+
+  .rotationButton {
+    padding: 8px 14px;
+    font-size: 11px;
+    max-width: 160px;
+    line-height: 1.1;
+    border-radius: 6px;
+  }
+}
+
+/* Ultra Small Screens */
+@media screen and (max-width: 400px) and (max-height: 300px) {
+  .rotationOverlay {
+    padding: 4px;
+    gap: 8px;
+  }
+
+  .rotationContainer {
+    gap: 8px;
+  }
+
+  .contentSection {
+    gap: 6px;
+  }
+
+  .phoneIcon {
+    font-size: 30px;
+    margin-right: 8px;
+  }
+
+  .rotationTitle {
+    font-size: 14px;
+  }
+
+  .rotationDescription {
+    font-size: 9px;
+    line-height: 1.2;
+  }
+
+  .rotationButton {
+    padding: 6px 12px;
+    font-size: 10px;
+    max-width: 140px;
+    line-height: 1;
+    border-radius: 5px;
+  }
+}
+
+/* Extremely Small Screens */
+@media screen and (max-width: 350px) and (max-height: 250px) {
+  .rotationOverlay {
+    padding: 3px;
+    gap: 6px;
+  }
+
+  .phoneIcon {
+    font-size: 25px;
+    margin-right: 6px;
+  }
+
+  .rotationTitle {
+    font-size: 12px;
+  }
+
+  .rotationDescription {
+    font-size: 8px;
+    line-height: 1.1;
+  }
+
+  .rotationButton {
+    padding: 5px 10px;
+    font-size: 9px;
+    max-width: 120px;
+    border-radius: 4px;
+  }
+}
+
+/* Ultra-wide Landscape */
+@media screen and (min-aspect-ratio: 16/9) and (max-height: 500px) {
+  .rotationContainer {
+    max-width: 80vw;
+  }
+
+  .contentSection {
+    max-width: 50%;
+  }
+
+  .rotationButton {
+    max-width: 250px;
+  }
+}
+
+/* Specific fix for very narrow screens */
+@media screen and (max-width: 300px) {
+  .rotationButton {
+    font-size: 8px;
+    padding: 4px 8px;
+    max-width: 100px;
+    white-space: normal;
+    line-height: 1;
+  }
+
+  .rotationTitle {
+    font-size: 10px;
+  }
+
+  .rotationDescription {
+    font-size: 7px;
+  }
+
+  .phoneIcon {
+    font-size: 20px;
+  }
+}

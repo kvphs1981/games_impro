@@ -1,0 +1,16 @@
+export const GAME_CONSTANTS = {
+    FLIP_DURATION: 400,
+    MATCH_DELAY: 1200,
+    CARD_WIDTH: 370,
+    CARD_HEIGHT: 200,
+    UI_PADDING: 40,
+    TOP_PADDING: 120,
+    SIDE_PADDING: 100,
+    
+    
+    GRID_ROWS: 3,
+    GRID_COLS: 4,
+    PAIRS_PER_LEVEL: 6, 
+    BASE_TIME: 120,
+    TIME_BONUS: 15,
+};
